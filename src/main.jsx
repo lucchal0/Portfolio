@@ -191,9 +191,9 @@ function App() {
         <div className="education">
           <span className="mini-label">{t.education}</span>
           <div>
-            <strong>IIS Leonardo Da Vinci</strong>
-            <span><h3>Diploma in Informatica</h3></span>
-            <span>2016 — 2021 · Carate Brianza (IT)</span>
+            <strong>Università degli Studi di Milano</strong>
+            <span><h3>Informatica per la comunicazione digitale</h3></span>
+            <span>2024 — oggi · Milano (IT)</span>
           </div>
           <div>
             <strong>Università della Svizzera italiana</strong>
@@ -201,9 +201,9 @@ function App() {
             <span>2022 — 2024 · Lugano (CH)</span>
           </div>
           <div>
-            <strong>Università degli Studi di Milano</strong>
-            <span><h3>Informatica per la comunicazione digitale</h3></span>
-            <span>2024 — oggi · Milano (IT)</span>
+            <strong>IIS Leonardo Da Vinci</strong>
+            <span><h3>Diploma in Informatica</h3></span>
+            <span>2016 — 2021 · Carate Brianza (IT)</span>
           </div>
         </div>
       </section>
