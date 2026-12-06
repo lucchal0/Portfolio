@@ -1185,3 +1185,12 @@ footer {
 .cv-download span {
   font-size: 16px;
 }
+
+.project-status {
+  display: inline-block;
+  color: #a96850;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
