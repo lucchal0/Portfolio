@@ -1194,3 +1194,83 @@ footer {
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
+
+
+/* The Sound of Data — gallery delle cinque immagini */
+.project-gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.project-gallery-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ded4cd;
+  border-radius: 3px;
+  background: #f2ece7;
+  cursor: zoom-in;
+}
+
+.project-gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.project-gallery-button:hover .project-gallery-image {
+  transform: scale(1.045);
+}
+
+.project-gallery-button:focus-visible {
+  outline: 2px solid var(--accent, #a96850);
+  outline-offset: 4px;
+}
+
+.project-gallery-number {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  padding: 4px 6px;
+  background: rgba(23, 23, 20, 0.76);
+  color: #f6f5f1;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 800px) {
+  .project-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .project-gallery-button:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery-image {
+    transition: none;
+  }
+}
