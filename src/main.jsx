@@ -310,9 +310,6 @@ function App() {
                 <a className="project-action" href={soundOfDataGithub} target="_blank" rel="noopener noreferrer">
                   <Github size={14} /> GitHub <ArrowUpRight size={12} />
                 </a>
-                <span className="project-status">
-                  {lang === 'it' ? 'Progetto in corso' : 'Work in progress'}
-                </span>
               </div>)}
             </div>
 
