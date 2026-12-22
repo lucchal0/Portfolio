@@ -79,7 +79,31 @@ const projectImages = [
   `${import.meta.env.BASE_URL}projects/geometry-run.png`,
   `${import.meta.env.BASE_URL}projects/ml-app.webp`,
   `${import.meta.env.BASE_URL}projects/spotify-community.png`,
-  `${import.meta.env.BASE_URL}projects/sound-of-data.png`
+  `${import.meta.env.BASE_URL}projects/THE_SOUND_DATA/copertina.png`
+];
+
+// Le cinque immagini della gallery di The Sound of Data.
+const soundOfDataImages = [
+  {
+    src: `${import.meta.env.BASE_URL}projects/THE_SOUND_DATA/copertina.png`,
+    alt: 'The Sound of Data — copertina del progetto'
+  },
+  {
+    src: `${import.meta.env.BASE_URL}projects/THE_SOUND_DATA/heatmap.png`,
+    alt: 'The Sound of Data — correlazioni tra audio features'
+  },
+  {
+    src: `${import.meta.env.BASE_URL}projects/THE_SOUND_DATA/dendrogramma.png`,
+    alt: 'The Sound of Data — clustering gerarchico dei generi'
+  },
+  {
+    src: `${import.meta.env.BASE_URL}projects/THE_SOUND_DATA/pca-kmeans.png`,
+    alt: 'The Sound of Data — visualizzazione PCA e K-Means'
+  },
+  {
+    src: `${import.meta.env.BASE_URL}projects/THE_SOUND_DATA/valutazione.png`,
+    alt: 'The Sound of Data — valutazione dei cluster'
+  }
 ];
 
 const geometryRunVideo = `${import.meta.env.BASE_URL}projects/geometry-run.mp4`;
@@ -88,7 +112,7 @@ const geometryRunGithub = 'https://github.com/lucchal0/Geometry-Run';
 const mlAppGithub = 'https://github.com/lucchal0/ML-APP';
 const sn4mGithub = 'https://github.com/lucchal0/awc-spotify-music-community';
 const sn4mLive = 'https://lucchal0.github.io/awc-spotify-music-community/';
-const soundOfDataGithub = 'https://github.com/lucchal0/Principi-e-modelli-della-percezione';
+const soundOfDataGithub = 'https://github.com/lucchal0/The-sound-of-Data';
 
 const skillCategories = [
   {
@@ -290,20 +314,45 @@ function App() {
               </div>)}
             </div>
 
-            <button
-              className="project-art-button"
-              type="button"
-              onClick={() => setSelectedImage(projectImages[index])}
-              aria-label={`${lang === 'it' ? 'Ingrandisci immagine' : 'Enlarge image'}: ${title}`}
-            >
-              <img
-                className="project-art"
-                src={projectImages[index]}
-                alt={`${title} — anteprima del progetto`}
-                loading="lazy"
-                decoding="async"
-              />
-            </button>
+            {index === 3 ? (
+              <div className="project-gallery" aria-label="The Sound of Data image gallery">
+                {soundOfDataImages.map((image, imageIndex) => (
+                  <button
+                    className="project-gallery-button"
+                    type="button"
+                    key={image.src}
+                    onClick={() => setSelectedImage(image.src)}
+                    aria-label={`${lang === 'it' ? 'Ingrandisci immagine' : 'Enlarge image'} ${imageIndex + 1}: ${title}`}
+                  >
+                    <img
+                      className="project-gallery-image"
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="project-gallery-number">
+                      {String(imageIndex + 1).padStart(2, '0')}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <button
+                className="project-art-button"
+                type="button"
+                onClick={() => setSelectedImage(projectImages[index])}
+                aria-label={`${lang === 'it' ? 'Ingrandisci immagine' : 'Enlarge image'}: ${title}`}
+              >
+                <img
+                  className="project-art"
+                  src={projectImages[index]}
+                  alt={`${title} — anteprima del progetto`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            )}
           </article>))}
         </div>
       </section>
