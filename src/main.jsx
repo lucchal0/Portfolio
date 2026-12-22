@@ -146,6 +146,7 @@ function App() {
   const [lang, setLang] = useState('en');
   const [geometryVideoOpen, setGeometryVideoOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedGalleryIndex, setSelectedGalleryIndex] = useState(null);
   const videoRef = useRef(null);
   const t = copy[lang];
 
@@ -160,19 +161,20 @@ function App() {
   }, [geometryVideoOpen]);
 
   useEffect(() => {
-    if (!geometryVideoOpen && !selectedImage)
+    if (!geometryVideoOpen && !selectedImage && selectedGalleryIndex === null)
       return;
 
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') {
         setGeometryVideoOpen(false);
         setSelectedImage(null);
+        setSelectedGalleryIndex(null);
       }
     };
 
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
-  }, [geometryVideoOpen, selectedImage]);
+  }, [geometryVideoOpen, selectedImage, selectedGalleryIndex]);
 
   const anchors = ['about', 'skills', 'projects', 'experience', 'contact'];
   const allSkills = skillCategories.flatMap(category => category.skills);
@@ -314,45 +316,20 @@ function App() {
               </div>)}
             </div>
 
-            {index === 3 ? (
-              <div className="project-gallery" aria-label="The Sound of Data image gallery">
-                {soundOfDataImages.map((image, imageIndex) => (
-                  <button
-                    className="project-gallery-button"
-                    type="button"
-                    key={image.src}
-                    onClick={() => setSelectedImage(image.src)}
-                    aria-label={`${lang === 'it' ? 'Ingrandisci immagine' : 'Enlarge image'} ${imageIndex + 1}: ${title}`}
-                  >
-                    <img
-                      className="project-gallery-image"
-                      src={image.src}
-                      alt={image.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="project-gallery-number">
-                      {String(imageIndex + 1).padStart(2, '0')}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <button
-                className="project-art-button"
-                type="button"
-                onClick={() => setSelectedImage(projectImages[index])}
-                aria-label={`${lang === 'it' ? 'Ingrandisci immagine' : 'Enlarge image'}: ${title}`}
-              >
-                <img
-                  className="project-art"
-                  src={projectImages[index]}
-                  alt={`${title} — anteprima del progetto`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            )}
+            <button
+              className="project-art-button"
+              type="button"
+              onClick={() => index === 3 ? setSelectedGalleryIndex(0) : setSelectedImage(projectImages[index])}
+              aria-label={`${lang === 'it' ? 'Apri galleria o ingrandisci immagine' : 'Open gallery or enlarge image'}: ${title}`}
+            >
+              <img
+                className="project-art"
+                src={projectImages[index]}
+                alt={`${title} — anteprima del progetto`}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
           </article>))}
         </div>
       </section>
@@ -437,6 +414,62 @@ function App() {
         <img src={selectedImage} alt={lang === 'it' ? 'Anteprima ingrandita del progetto' : 'Enlarged project preview'} />
       </section>
     </div>)}
+
+    {selectedGalleryIndex !== null && (
+      <div
+        className="image-modal-backdrop"
+        role="presentation"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget)
+            setSelectedGalleryIndex(null);
+        }}
+      >
+        <section className="sound-gallery-modal" role="dialog" aria-modal="true" aria-label={lang === 'it' ? 'Galleria The Sound of Data' : 'The Sound of Data gallery'}>
+          <div className="sound-gallery-header">
+            <span>THE SOUND OF DATA · {String(selectedGalleryIndex + 1).padStart(2, '0')} / {String(soundOfDataImages.length).padStart(2, '0')}</span>
+            <button className="video-close" type="button" onClick={() => setSelectedGalleryIndex(null)} aria-label={lang === 'it' ? 'Chiudi galleria' : 'Close gallery'}>
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="sound-gallery-view">
+            <button
+              className="sound-gallery-arrow"
+              type="button"
+              onClick={() => setSelectedGalleryIndex((current) => (current - 1 + soundOfDataImages.length) % soundOfDataImages.length)}
+              aria-label={lang === 'it' ? 'Immagine precedente' : 'Previous image'}
+            >‹</button>
+
+            <img
+              src={soundOfDataImages[selectedGalleryIndex].src}
+              alt={soundOfDataImages[selectedGalleryIndex].alt}
+            />
+
+            <button
+              className="sound-gallery-arrow"
+              type="button"
+              onClick={() => setSelectedGalleryIndex((current) => (current + 1) % soundOfDataImages.length)}
+              aria-label={lang === 'it' ? 'Immagine successiva' : 'Next image'}
+            >›</button>
+          </div>
+
+          <div className="sound-gallery-thumbnails">
+            {soundOfDataImages.map((image, imageIndex) => (
+              <button
+                key={image.src}
+                type="button"
+                className={`sound-gallery-thumb${selectedGalleryIndex === imageIndex ? ' active' : ''}`}
+                onClick={() => setSelectedGalleryIndex(imageIndex)}
+                aria-label={`${lang === 'it' ? 'Mostra immagine' : 'Show image'} ${imageIndex + 1}`}
+                aria-current={selectedGalleryIndex === imageIndex ? 'true' : undefined}
+              >
+                <img src={image.src} alt="" />
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+    )}
 
     {geometryVideoOpen && (<div className="video-modal-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget)
